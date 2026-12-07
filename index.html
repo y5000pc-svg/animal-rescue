@@ -97,8 +97,8 @@
   kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2.5px;border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:700;font-size:13px}
   .collection{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .animal{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 4px 6px;text-align:center}
-  .animal .face{display:block;height:44px}
-  .animal .face svg{width:58px;height:44px}
+  .animal .face{display:block;height:48px}
+  .animal .face svg{width:66px;height:46px}
   .animal .name{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
   .animal .count{font-family:"DM Serif Display",serif;font-size:18px}
   .animal.locked{opacity:.4;filter:grayscale(1)}
@@ -157,16 +157,16 @@
   @media (prefers-reduced-motion: reduce){.critter svg .leg-a,.critter svg .leg-b,.critter svg .walk-body,.critter svg .tail,.critter svg .head{animation:none}}
   .farm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:12px}
   .farm-say{flex:1 1 280px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;gap:14px;align-items:center}
-  .farm-say .big{width:64px;height:48px;flex:0 0 auto;line-height:0}
-  .farm-say .big svg{width:64px;height:48px}
+  .farm-say .big{width:74px;height:54px;flex:0 0 auto;line-height:0}
+  .farm-say .big svg{width:74px;height:52px}
   .farm-say b{font-family:"DM Serif Display",serif;font-weight:400;font-size:19px;display:block;line-height:1.15}
   .farm-say span{color:var(--muted);font-weight:500;font-size:14px;display:block}
   .farm-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .met-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
   .met{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px 6px;text-align:center}
   .met.locked{opacity:.4;filter:grayscale(1)}
-  .met .mface{display:block;height:40px}
-  .met .mface svg{width:54px;height:40px}
+  .met .mface{display:block;height:44px}
+  .met .mface svg{width:62px;height:43px}
   .met .mname{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   .met .mcount{font-family:"DM Serif Display",serif;font-size:17px}
   @media(max-width:600px){.critter{width:102px}.critter .face,.critter .face svg{width:98px;height:71px}.critter::before{width:64px;bottom:20px}}
@@ -291,7 +291,7 @@
     <div class="farm-head">
       <div>
         <h2>The <span>Farmyard</span></h2>
-        <p>The rescued animals are settling in — walking the pasture, grazing and exploring on foot. <strong>Tap or click any animal to say hello and hear its real call.</strong></p>
+        <p>The rescued animals are settling in — wandering all over the pasture, ambling down the dirt path, pausing to graze with their heads in the grass, then wandering on again. Animals further up the farm look smaller, just as they would in real life. <strong>Tap or click any animal to say hello and hear its real call.</strong></p>
       </div>
       <div class="farm-stats">
         <div class="farm-stat"><b id="farmPats">0</b><small>Hello taps</small></div>
@@ -316,48 +316,78 @@
     </div>
 
     <div class="farm" id="farm" aria-label="A farm pasture where animals walk around. Click an animal to hear its sound.">
-      <svg class="farm-bg" viewBox="0 0 900 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg class="farm-bg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
-          <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cbc0"/><stop offset="1" stop-color="#d9e6cf"/></linearGradient>
-          <linearGradient id="fgrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cab63"/><stop offset="1" stop-color="#4e7d3c"/></linearGradient>
+          <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2d9"/><stop offset=".55" stop-color="#bcd9e8"/><stop offset="1" stop-color="#eef0d0"/></linearGradient>
+          <linearGradient id="fgrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ab86a"/><stop offset=".35" stop-color="#6da050"/><stop offset="1" stop-color="#3f6b2e"/></linearGradient>
+          <linearGradient id="fhills" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa06b"/><stop offset="1" stop-color="#5d8a52"/></linearGradient>
+          <linearGradient id="fbarn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a54432"/><stop offset="1" stop-color="#7e3224"/></linearGradient>
+          <linearGradient id="fpond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3d6"/><stop offset="1" stop-color="#4f8299"/></linearGradient>
+          <radialGradient id="fsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".45" stop-color="#f7d774" stop-opacity=".55"/><stop offset="1" stop-color="#f7d774" stop-opacity="0"/></radialGradient>
         </defs>
-        <rect x="0" y="0" width="900" height="130" fill="url(#fsky)"/>
-        <circle cx="812" cy="46" r="26" fill="#e8c95a"/><circle cx="812" cy="46" r="40" fill="#e8c95a" opacity=".25"/>
-        <path d="M0 130 L150 78 L300 122 L470 66 L640 118 L780 80 L900 116 L900 150 L0 150 Z" fill="#8aa87b"/>
-        <rect x="0" y="118" width="900" height="322" fill="url(#fgrass)"/>
-        <path d="M0 210 Q300 188 620 206 T900 200 L900 440 L0 440 Z" fill="#639150" opacity=".55"/>
-        <path d="M0 330 Q260 312 560 330 T900 322 L900 440 L0 440 Z" fill="#527f42" opacity=".6"/>
-        <!-- barn -->
+        <!-- sky, sun and soft clouds -->
+        <rect x="0" y="0" width="900" height="170" fill="url(#fsky)"/>
+        <circle cx="792" cy="52" r="78" fill="url(#fsun)"/><circle cx="792" cy="52" r="27" fill="#f9dc6a"/><circle cx="792" cy="52" r="27" fill="none" stroke="#fff3b0" stroke-width="3" opacity=".7"/>
+        <g fill="#ffffff" opacity=".92"><ellipse cx="150" cy="42" rx="62" ry="16"/><ellipse cx="182" cy="34" rx="38" ry="13"/><ellipse cx="118" cy="36" rx="28" ry="10"/></g>
+        <g fill="#ffffff" opacity=".75"><ellipse cx="520" cy="30" rx="52" ry="13"/><ellipse cx="548" cy="24" rx="30" ry="10"/></g>
+        <g fill="#ffffff" opacity=".55"><ellipse cx="660" cy="78" rx="44" ry="11"/><ellipse cx="686" cy="72" rx="24" ry="8"/></g>
+        <!-- distant rolling hills and tree line -->
+        <path d="M0 142 C90 96 170 84 270 108 C360 130 430 74 540 88 C650 102 720 76 810 100 C850 111 880 118 900 112 L900 178 L0 178 Z" fill="url(#fhills)"/>
+        <path d="M0 156 C120 126 240 138 360 122 C500 104 620 132 760 120 C830 114 870 124 900 128 L900 184 L0 184 Z" fill="#67975a" opacity=".85"/>
+        <g fill="#4a7a42" opacity=".9"><circle cx="60" cy="132" r="13"/><circle cx="92" cy="126" r="16"/><circle cx="330" cy="118" r="14"/><circle cx="362" cy="112" r="17"/><circle cx="610" cy="110" r="15"/><circle cx="642" cy="104" r="12"/><circle cx="852" cy="118" r="14"/></g>
+        <!-- pasture -->
+        <rect x="0" y="150" width="900" height="370" fill="url(#fgrass)"/>
+        <path d="M0 238 Q220 214 470 232 T900 226 L900 520 L0 520 Z" fill="#5d8f43" opacity=".5"/>
+        <path d="M0 348 Q260 326 540 348 T900 338 L900 520 L0 520 Z" fill="#4a7c36" opacity=".55"/>
+        <path d="M0 452 Q300 434 620 452 T900 446 L900 520 L0 520 Z" fill="#3a652a" opacity=".45"/>
+        <!-- mown stripes and worn patches for realism -->
+        <g fill="#ffffff" opacity=".045"><rect x="40" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="270" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="500" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="730" y="170" width="110" height="350" transform="skewX(-7)"/></g>
+        <ellipse cx="210" cy="402" rx="86" ry="18" fill="#8a9a4e" opacity=".28"/><ellipse cx="610" cy="300" rx="100" ry="20" fill="#2f5c24" opacity=".18"/><ellipse cx="430" cy="468" rx="120" ry="22" fill="#2f5c24" opacity=".16"/>
+        <!-- winding dirt path from the barn gate through the pasture -->
+        <path d="M118 168 C150 230 118 282 196 336 C262 382 246 438 322 520 L430 520 C372 430 386 376 306 322 C232 272 258 224 224 168 Z" fill="#b99a68"/>
+        <path d="M132 168 C160 226 132 276 202 330 C262 376 252 434 322 512" fill="none" stroke="#cdb086" stroke-width="34" stroke-linecap="round" opacity=".85"/>
+        <path d="M132 168 C160 226 132 276 202 330 C262 376 252 434 322 512" fill="none" stroke="#a5824f" stroke-width="2.5" stroke-dasharray="3 14" opacity=".5"/>
+        <g fill="#9a7a4c" opacity=".55"><ellipse cx="168" cy="252" rx="9" ry="3"/><ellipse cx="226" cy="342" rx="11" ry="3.5"/><ellipse cx="292" cy="428" rx="10" ry="3"/></g>
+        <!-- barn with silo, plank siding and shingled gambrel roof -->
         <g>
-          <rect x="34" y="58" width="104" height="74" fill="#8e3b2c"/>
-          <path d="M26 60 L86 22 L146 60 Z" fill="#5f4630"/>
-          <rect x="66" y="88" width="40" height="44" fill="#6d2c20"/>
-          <path d="M66 88 L106 132 M106 88 L66 132" stroke="#e8ddc4" stroke-width="4"/>
-          <rect x="76" y="42" width="20" height="18" fill="#e8ddc4"/>
-          <rect x="30" y="126" width="112" height="6" fill="#4e3423"/>
+          <ellipse cx="118" cy="172" rx="112" ry="10" fill="#2f5222" opacity=".35"/>
+          <rect x="150" y="52" width="34" height="104" fill="#c8c2b4"/><rect x="150" y="52" width="34" height="104" fill="none" stroke="#9a9484" stroke-width="1.5"/>
+          <path d="M150 78 h34 M150 104 h34 M150 130 h34" stroke="#9a9484" stroke-width="1.4"/>
+          <path d="M146 54 L167 34 L188 54 Z" fill="#8f8a7c"/><ellipse cx="167" cy="36" rx="19" ry="5" fill="#a39d8d"/>
+          <rect x="28" y="76" width="118" height="86" fill="url(#fbarn)"/>
+          <g stroke="#6e2a1e" stroke-width="1.3" opacity=".65"><path d="M42 76 v86 M58 76 v86 M110 76 v86 M128 76 v86"/></g>
+          <path d="M18 78 L42 44 L74 30 L122 30 L148 48 L158 78 Z" fill="#5d4030"/>
+          <path d="M22 74 L44 46 L74 34 L120 34 L144 50 L152 74" fill="none" stroke="#7a5a3c" stroke-width="3"/>
+          <g stroke="#4a3020" stroke-width="1.2" opacity=".6"><path d="M40 52 L132 40 M34 62 L140 52"/></g>
+          <rect x="62" y="102" width="50" height="60" fill="#5f271c"/><rect x="62" y="102" width="50" height="60" fill="none" stroke="#e9dfc6" stroke-width="4"/>
+          <path d="M62 102 L112 162 M112 102 L62 162" stroke="#e9dfc6" stroke-width="3.5"/>
+          <rect x="76" y="52" width="24" height="22" fill="#e9dfc6"/><rect x="79" y="55" width="18" height="16" fill="#7fb2d9"/><path d="M88 55 v16 M79 63 h18" stroke="#e9dfc6" stroke-width="2.5"/>
+          <rect x="24" y="158" width="128" height="7" fill="#4e3423"/>
+          <rect x="118" y="118" width="20" height="16" fill="#f2d98c" stroke="#8a6a2a" stroke-width="1.5"/><path d="M118 126 h20 M128 118 v16" stroke="#8a6a2a" stroke-width="1.2"/>
         </g>
-        <!-- trees -->
-        <g><rect x="742" y="86" width="9" height="30" fill="#5f4630"/><circle cx="746" cy="70" r="30" fill="#3f6b35"/><circle cx="722" cy="84" r="20" fill="#4c7a3e"/><circle cx="770" cy="84" r="20" fill="#4c7a3e"/></g>
-        <g><rect x="196" y="98" width="7" height="24" fill="#5f4630"/><circle cx="199" cy="86" r="23" fill="#466f38"/><circle cx="180" cy="97" r="15" fill="#527f42"/></g>
-        <g><rect x="14" y="196" width="7" height="24" fill="#5f4630"/><circle cx="17" cy="184" r="21" fill="#3f6b35"/><circle cx="34" cy="194" r="14" fill="#4c7a3e"/></g>
-        <!-- fence along the pasture line -->
-        <g fill="#7a5c38">
-          <rect x="0" y="128" width="900" height="5"/>
-          <rect x="0" y="143" width="900" height="5"/>
+        <!-- mature trees with layered canopies -->
+        <g><ellipse cx="724" cy="176" rx="52" ry="10" fill="#2f5222" opacity=".3"/><rect x="716" y="104" width="13" height="62" rx="4" fill="#5d4430"/><path d="M722 128 q-16 -8 -22 -22 M723 118 q16 -10 20 -26" stroke="#5d4430" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="722" cy="76" r="40" fill="#2f5d2a"/><circle cx="688" cy="94" r="28" fill="#3a6e32"/><circle cx="758" cy="94" r="28" fill="#3a6e32"/><circle cx="706" cy="62" r="24" fill="#477c3a"/><circle cx="740" cy="66" r="22" fill="#527f42"/><circle cx="722" cy="88" r="20" fill="#5d8f43" opacity=".8"/><g fill="#c94f3d"><circle cx="700" cy="78" r="3.4"/><circle cx="736" cy="58" r="3.4"/><circle cx="752" cy="88" r="3.2"/><circle cx="690" cy="98" r="3"/></g></g>
+        <g><ellipse cx="248" cy="182" rx="36" ry="7" fill="#2f5222" opacity=".28"/><rect x="243" y="122" width="9" height="48" rx="3" fill="#5d4430"/><circle cx="247" cy="102" r="29" fill="#356331"/><circle cx="224" cy="114" r="20" fill="#42743a"/><circle cx="270" cy="112" r="20" fill="#42743a"/><circle cx="247" cy="88" r="17" fill="#527f42"/></g>
+        <g><ellipse cx="28" cy="286" rx="40" ry="8" fill="#2f5222" opacity=".28"/><rect x="20" y="218" width="10" height="56" rx="3" fill="#5d4430"/><circle cx="25" cy="192" r="31" fill="#2f5d2a"/><circle cx="0" cy="208" r="21" fill="#3a6e32"/><circle cx="50" cy="206" r="21" fill="#3a6e32"/><circle cx="25" cy="176" r="18" fill="#477c3a"/></g>
+        <g><ellipse cx="872" cy="252" rx="34" ry="7" fill="#2f5222" opacity=".25"/><rect x="866" y="188" width="9" height="52" rx="3" fill="#5d4430"/><circle cx="870" cy="164" r="27" fill="#356331"/><circle cx="848" cy="176" r="18" fill="#42743a"/><circle cx="892" cy="176" r="18" fill="#42743a"/></g>
+        <!-- post-and-rail fence across the pasture, with shadows -->
+        <g><rect x="0" y="176" width="900" height="5" fill="#000000" opacity=".10"/><g fill="#6e5230"><rect x="0" y="164" width="900" height="6"/><rect x="0" y="181" width="900" height="6"/></g><g fill="#86663c"><rect x="0" y="162" width="900" height="5"/><rect x="0" y="179" width="900" height="5"/></g><g fill="#7a5c38"><rect x="10" y="152" width="11" height="42" rx="2"/><rect x="112" y="152" width="11" height="42" rx="2"/><rect x="214" y="152" width="11" height="42" rx="2"/><rect x="316" y="152" width="11" height="42" rx="2"/><rect x="418" y="152" width="11" height="42" rx="2"/><rect x="520" y="152" width="11" height="42" rx="2"/><rect x="622" y="152" width="11" height="42" rx="2"/><rect x="724" y="152" width="11" height="42" rx="2"/><rect x="826" y="152" width="11" height="42" rx="2"/></g><g fill="#96754a"><rect x="10" y="152" width="11" height="5"/><rect x="112" y="152" width="11" height="5"/><rect x="214" y="152" width="11" height="5"/><rect x="316" y="152" width="11" height="5"/><rect x="418" y="152" width="11" height="5"/><rect x="520" y="152" width="11" height="5"/><rect x="622" y="152" width="11" height="5"/><rect x="724" y="152" width="11" height="5"/><rect x="826" y="152" width="11" height="5"/></g></g>
+        <!-- hay bales -->
+        <g><ellipse cx="556" cy="262" rx="30" ry="7" fill="#2f5222" opacity=".3"/><circle cx="556" cy="240" r="22" fill="#d9b45c"/><circle cx="556" cy="240" r="22" fill="none" stroke="#b8933d" stroke-width="2"/><circle cx="556" cy="240" r="15" fill="none" stroke="#b8933d" stroke-width="1.6"/><circle cx="556" cy="240" r="8" fill="none" stroke="#b8933d" stroke-width="1.4"/></g>
+        <g><ellipse cx="84" cy="356" rx="24" ry="6" fill="#2f5222" opacity=".3"/><circle cx="84" cy="338" r="17" fill="#d9b45c"/><circle cx="84" cy="338" r="17" fill="none" stroke="#b8933d" stroke-width="1.8"/><circle cx="84" cy="338" r="10" fill="none" stroke="#b8933d" stroke-width="1.3"/></g>
+        <!-- detailed grass tufts and wildflowers -->
+        <g stroke="#2f5c24" stroke-width="2.3" stroke-linecap="round" opacity=".85">
+          <path d="M140 286 l-5 -13 M140 286 l0 -15 M140 286 l6 -12"/><path d="M452 318 l-5 -13 M452 318 l0 -15 M452 318 l6 -12"/><path d="M676 292 l-5 -13 M676 292 l0 -15 M676 292 l6 -12"/><path d="M268 418 l-5 -13 M268 418 l0 -15 M268 418 l6 -12"/><path d="M586 436 l-5 -13 M586 436 l0 -15 M586 436 l6 -12"/><path d="M66 392 l-5 -13 M66 392 l0 -15 M66 392 l6 -12"/><path d="M356 256 l-4 -11 M356 256 l0 -13 M356 256 l5 -10"/><path d="M760 356 l-4 -11 M760 356 l0 -13 M760 356 l5 -10"/><path d="M492 486 l-5 -13 M492 486 l0 -15 M492 486 l6 -12"/><path d="M168 472 l-5 -13 M168 472 l0 -15 M168 472 l6 -12"/>
         </g>
-        <g fill="#8a6a42">
-          <rect x="8" y="120" width="9" height="36"/><rect x="98" y="120" width="9" height="36"/><rect x="188" y="120" width="9" height="36"/><rect x="278" y="120" width="9" height="36"/><rect x="368" y="120" width="9" height="36"/><rect x="458" y="120" width="9" height="36"/><rect x="548" y="120" width="9" height="36"/><rect x="638" y="120" width="9" height="36"/><rect x="728" y="120" width="9" height="36"/><rect x="818" y="120" width="9" height="36"/>
-        </g>
-        <!-- grass tufts -->
-        <g stroke="#3c6630" stroke-width="2.4" stroke-linecap="round">
-          <path d="M120 260 l-4 -12 M120 260 l1 -13 M120 260 l6 -11"/><path d="M420 300 l-4 -12 M420 300 l1 -13 M420 300 l6 -11"/>
-          <path d="M660 268 l-4 -12 M660 268 l1 -13 M660 268 l6 -11"/><path d="M250 386 l-4 -12 M250 386 l1 -13 M250 386 l6 -11"/>
-          <path d="M560 402 l-4 -12 M560 402 l1 -13 M560 402 l6 -11"/><path d="M60 356 l-4 -12 M60 356 l1 -13 M60 356 l6 -11"/>
-        </g>
-        <!-- pond -->
-        <ellipse cx="806" cy="392" rx="82" ry="30" fill="#5d94a8"/>
-        <ellipse cx="806" cy="388" rx="70" ry="24" fill="#79aec2"/>
-        <ellipse cx="778" cy="382" rx="20" ry="6" fill="#a8ccd9" opacity=".8"/>
+        <g><circle cx="206" cy="306" r="3" fill="#f3eef7"/><circle cx="214" cy="302" r="2.4" fill="#eec95e"/><circle cx="640" cy="402" r="3" fill="#f6c9d4"/><circle cx="648" cy="398" r="2.4" fill="#ffffff"/><circle cx="382" cy="376" r="2.8" fill="#eec95e"/><circle cx="724" cy="462" r="2.8" fill="#f3eef7"/><circle cx="108" cy="438" r="2.8" fill="#f6c9d4"/></g>
+        <!-- pond with bank, reeds and sky reflection — bottom right -->
+        <ellipse cx="792" cy="468" rx="104" ry="38" fill="#7a6a42"/>
+        <ellipse cx="792" cy="464" rx="98" ry="35" fill="url(#fpond)"/>
+        <ellipse cx="792" cy="456" rx="76" ry="22" fill="#a9cfdf" opacity=".75"/>
+        <path d="M724 452 q34 -10 68 0 q30 8 58 -2" stroke="#ffffff" stroke-width="2.5" fill="none" opacity=".55" stroke-linecap="round"/>
+        <ellipse cx="756" cy="470" rx="22" ry="5" fill="#ffffff" opacity=".35"/>
+        <g stroke="#3f6b35" stroke-width="2.4" stroke-linecap="round"><path d="M694 452 l-3 -18 M700 454 l2 -20 M706 452 l6 -16"/><path d="M874 446 l-2 -17 M880 448 l3 -19"/></g>
+        <g fill="#6b8f3e"><ellipse cx="742" cy="472" rx="10" ry="4"/><ellipse cx="826" cy="480" rx="12" ry="4.5"/></g>
       </svg>
       <div class="wolf" id="wolf" hidden role="alert">
         <div class="wolf-bubble" id="wolfBubble">Heh heh heh… too slow!</div>
@@ -425,16 +455,16 @@
 </div>
 
 <script>
-/* ============ Shared flat-illustration animals (side profile, walking) ============ */
+/* ============ Shared detailed animals (side profile, walking, grazing) ============ */
 window.ANIMAL_SVG = {
-cow:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M14 30 q-6 10 1 18" stroke="#8a8a8a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="16" y="24" width="52" height="27" rx="11" fill="#f2efe9"/><ellipse cx="34" cy="34" rx="9" ry="6" fill="#3a3a3a"/><ellipse cx="55" cy="43" rx="7" ry="5" fill="#3a3a3a"/><ellipse cx="44" cy="50" rx="8" ry="4" fill="#e5a7a0"/><path d="M64 26 q10 -8 16 -2" stroke="#d9c9a3" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="66" y="20" width="21" height="19" rx="7" fill="#f2efe9"/><ellipse cx="68" cy="27" rx="4" ry="6" fill="#d8cfc0"/><rect x="78" y="31" width="12" height="10" rx="5" fill="#e5a7a0"/><circle cx="82" cy="36" r="1.6" fill="#8a5a52"/><circle cx="88" cy="36" r="1.6" fill="#8a5a52"/><circle cx="72" cy="27" r="2" fill="#222"/></g><rect class="leg leg-a" x="24" y="48" width="5.5" height="17" rx="2.5" fill="#d8d2c6"/><rect class="leg leg-b" x="36" y="48" width="5.5" height="17" rx="2.5" fill="#c9c2b2"/><rect class="leg leg-b" x="52" y="48" width="5.5" height="17" rx="2.5" fill="#d8d2c6"/><rect class="leg leg-a" x="62" y="48" width="5.5" height="17" rx="2.5" fill="#c9c2b2"/></svg>',
-pig:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M16 32 q-8 -2 -5 -9 q2 -5 7 -3" stroke="#d77f76" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="17" y="26" width="50" height="26" rx="13" fill="#eda39b"/><circle cx="72" cy="34" r="14" fill="#eda39b"/><path d="M64 22 l3 -7 l6 5 z" fill="#d77f76"/><ellipse cx="83" cy="37" rx="6" ry="7.5" fill="#e28a81"/><circle cx="81" cy="37" r="1.5" fill="#9c554e"/><circle cx="85.5" cy="37" r="1.5" fill="#9c554e"/><circle cx="68" cy="30" r="2.1" fill="#4a2c28"/></g><rect class="leg leg-a" x="26" y="49" width="6" height="15" rx="3" fill="#e28a81"/><rect class="leg leg-b" x="38" y="49" width="6" height="15" rx="3" fill="#d77f76"/><rect class="leg leg-b" x="52" y="49" width="6" height="15" rx="3" fill="#e28a81"/><rect class="leg leg-a" x="61" y="49" width="6" height="15" rx="3" fill="#d77f76"/></svg>',
-sheep:'<svg viewBox="0 0 100 72"><g class="walk-body"><g fill="#f4f1e8"><circle cx="28" cy="32" r="11"/><circle cx="42" cy="26" r="12"/><circle cx="56" cy="31" r="11"/><circle cx="36" cy="40" r="11"/><circle cx="52" cy="41" r="10"/><circle cx="64" cy="36" r="9"/></g><ellipse cx="76" cy="36" rx="8" ry="10" fill="#4c443c"/><ellipse cx="70" cy="30" rx="5" ry="3.5" fill="#4c443c"/><circle cx="78" cy="33" r="1.9" fill="#f4f1e8"/><ellipse cx="78" cy="42" rx="3.4" ry="2.4" fill="#6b5f52"/></g><rect class="leg leg-a" x="28" y="46" width="5" height="17" rx="2.5" fill="#4c443c"/><rect class="leg leg-b" x="40" y="46" width="5" height="17" rx="2.5" fill="#3d362e"/><rect class="leg leg-b" x="52" y="46" width="5" height="17" rx="2.5" fill="#4c443c"/><rect class="leg leg-a" x="62" y="46" width="5" height="17" rx="2.5" fill="#3d362e"/></svg>',
-chicken:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M22 34 q-12 -4 -14 -16 q10 2 14 8 q1 -8 6 -12 q2 12 -2 20z" fill="#c8b490"/><ellipse cx="46" cy="40" rx="24" ry="16" fill="#f6f2e7"/><path d="M40 34 q12 -4 18 6 q-10 6 -20 2z" fill="#e4ddca"/><circle cx="72" cy="26" r="10" fill="#f6f2e7"/><path d="M68 17 q1 -6 5 -6 q3 0 3 5 q3 -4 6 -2 q2 2 -1 6 q-6 3 -13 -3z" fill="#c0392b"/><path d="M81 25 l9 3.5 l-9 3.5z" fill="#e08a1e"/><circle cx="74" cy="24" r="1.9" fill="#222"/><path d="M70 34 q3 4 7 3" stroke="#c0392b" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><path class="leg leg-a" d="M42 54 l0 10 M38 64 l8 0" stroke="#e08a1e" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="leg leg-b" d="M56 54 l0 10 M52 64 l8 0" stroke="#e08a1e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
-horse:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M15 26 q-8 12 -3 24" stroke="#5d4030" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="16" y="24" width="48" height="24" rx="10" fill="#96684a"/><path d="M58 26 L72 8 L84 14 L74 32 L64 34 Z" fill="#96684a"/><path d="M60 22 L72 6 L76 12 L66 26 Z" fill="#5d4030"/><path d="M70 6 l1 -6 l5 4 z M79 9 l3 -5 l4 5 z" fill="#7c5638"/><rect x="76" y="12" width="17" height="11" rx="5" transform="rotate(28 84 17)" fill="#a5764f"/><ellipse cx="88" cy="24" rx="3" ry="2.2" fill="#5d4030"/><circle cx="76" cy="13" r="1.9" fill="#241a12"/></g><rect class="leg leg-a" x="24" y="45" width="5.5" height="21" rx="2.5" fill="#7c5638"/><rect class="leg leg-b" x="35" y="45" width="5.5" height="21" rx="2.5" fill="#96684a"/><rect class="leg leg-b" x="50" y="45" width="5.5" height="21" rx="2.5" fill="#7c5638"/><rect class="leg leg-a" x="59" y="45" width="5.5" height="21" rx="2.5" fill="#96684a"/></svg>',
-duck:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M20 36 q-10 -8 -8 -18 q10 4 13 12z" fill="#d9c98f"/><ellipse cx="48" cy="42" rx="26" ry="15" fill="#efe8d2"/><path d="M38 36 q14 -5 22 5 q-11 7 -24 2z" fill="#ddd2ae"/><circle cx="74" cy="26" r="11" fill="#f2ecd8"/><ellipse cx="86" cy="29" rx="8" ry="4.4" fill="#e08a1e"/><circle cx="77" cy="23" r="2" fill="#222"/></g><path class="leg leg-a" d="M42 55 l0 8 M36 65 q6 -3 12 0" stroke="#e08a1e" stroke-width="2.8" fill="none" stroke-linecap="round"/><path class="leg leg-b" d="M58 55 l0 8 M52 65 q6 -3 12 0" stroke="#e08a1e" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>',
-goat:'<svg viewBox="0 0 100 72"><g class="walk-body"><rect x="18" y="26" width="48" height="24" rx="10" fill="#ddd6c6"/><path d="M62 24 q-3 -12 4 -18 M72 24 q1 -13 9 -17" stroke="#8a7a5c" stroke-width="3.6" fill="none" stroke-linecap="round"/><rect x="64" y="20" width="20" height="17" rx="6" fill="#e6dfd0"/><ellipse cx="64" cy="27" rx="4" ry="6" fill="#c9bda2"/><path d="M76 36 l2 8 l4 -8z" fill="#c9bda2"/><rect x="79" y="30" width="10" height="9" rx="4" fill="#d8cbb2"/><circle cx="81" cy="34" r="1.4" fill="#6b5a44"/><circle cx="86" cy="34" r="1.4" fill="#6b5a44"/><circle cx="71" cy="26" r="2" fill="#2c2620"/><path d="M16 30 q-5 6 -2 12" stroke="#c9bda2" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><rect class="leg leg-a" x="26" y="47" width="5" height="18" rx="2.5" fill="#c9bda2"/><rect class="leg leg-b" x="37" y="47" width="5" height="18" rx="2.5" fill="#b3a487"/><rect class="leg leg-b" x="51" y="47" width="5" height="18" rx="2.5" fill="#c9bda2"/><rect class="leg leg-a" x="60" y="47" width="5" height="18" rx="2.5" fill="#b3a487"/></svg>',
-dog:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M16 30 q-10 -8 -6 -18" stroke="#b3814a" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="17" y="27" width="48" height="23" rx="10" fill="#c08d54"/><circle cx="74" cy="30" r="13" fill="#c08d54"/><path d="M64 20 q-6 12 1 18 q6 -8 3 -18z" fill="#8a5f33"/><ellipse cx="84" cy="36" rx="6" ry="5" fill="#d9ab72"/><circle cx="88" cy="34" r="2.2" fill="#2c2016"/><circle cx="72" cy="27" r="2" fill="#241a12"/><path d="M82 41 q3 3 7 2" stroke="#e2725b" stroke-width="3" fill="none" stroke-linecap="round"/></g><rect class="leg leg-a" x="25" y="47" width="5.5" height="17" rx="2.5" fill="#a5764f"/><rect class="leg leg-b" x="37" y="47" width="5.5" height="17" rx="2.5" fill="#96683e"/><rect class="leg leg-b" x="51" y="47" width="5.5" height="17" rx="2.5" fill="#a5764f"/><rect class="leg leg-a" x="60" y="47" width="5.5" height="17" rx="2.5" fill="#96683e"/></svg>'
+cow:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M16 32 q-9 8 -5 24 q1 5 4 7" stroke="#3b2a1e" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="15" cy="64" rx="4" ry="6" fill="#3b2a1e"/></g><rect x="17" y="26" width="62" height="32" rx="13" fill="#f7f3ea"/><path d="M17 42 q30 10 62 2 l0 6 q0 8 -10 8 L27 58 q-10 0 -10 -10 Z" fill="#e8e0cf" opacity=".8"/><ellipse cx="36" cy="36" rx="11" ry="7" fill="#6b3f26"/><ellipse cx="58" cy="48" rx="9" ry="6" fill="#6b3f26"/><ellipse cx="66" cy="32" rx="6" ry="4" fill="#8a5a36"/><ellipse cx="48" cy="56" rx="10" ry="5" fill="#e8a598"/><circle cx="44" cy="57" r="2.4" fill="#d98a7e"/><circle cx="52" cy="57" r="2.4" fill="#d98a7e"/><g class="head"><path d="M72 28 L88 20 L96 34 L84 50 L70 44 Z" fill="#f7f3ea"/><ellipse cx="73" cy="28" rx="7" ry="4" fill="#e8dcc6" transform="rotate(-28 73 28)"/><ellipse cx="73" cy="28" rx="3.6" ry="2" fill="#e8a598" transform="rotate(-28 73 28)"/><path d="M84 18 q-4 -8 3 -11 M96 22 q6 -6 11 -2" stroke="#d9c9a3" stroke-width="3.6" fill="none" stroke-linecap="round"/><rect x="82" y="18" width="26" height="24" rx="9" fill="#fbf7ee"/><path d="M82 22 q13 -7 26 0 l0 -2 q-13 -6 -26 0 Z" fill="#6b3f26" opacity=".85"/><rect x="92" y="34" width="18" height="13" rx="6" fill="#eeb0a2"/><circle cx="97" cy="41" r="1.9" fill="#8a4a42"/><circle cx="105" cy="41" r="1.9" fill="#8a4a42"/><path d="M97 45 q4 2 8 0" stroke="#8a4a42" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="90" cy="28" r="2.6" fill="#1e1710"/><circle cx="91" cy="27" r=".9" fill="#fff"/></g></g><g><rect class="leg leg-a" x="26" y="54" width="6.5" height="20" rx="3" fill="#efe8d8"/><rect class="leg leg-b" x="39" y="54" width="6.5" height="20" rx="3" fill="#ddd2bc"/><rect class="leg leg-b" x="58" y="54" width="6.5" height="20" rx="3" fill="#efe8d8"/><rect class="leg leg-a" x="70" y="54" width="6.5" height="20" rx="3" fill="#ddd2bc"/><path d="M26 72 h6.5 v4 h-6.5 Z M70 72 h6.5 v4 h-6.5 Z" fill="#3b2a1e"/></g></svg>',
+pig:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M18 36 q-10 -1 -8 -10 q1 -6 8 -5 q5 1 3 6" stroke="#c96a62" stroke-width="3" fill="none" stroke-linecap="round"/></g><rect x="18" y="28" width="60" height="32" rx="16" fill="#f0a49c"/><ellipse cx="48" cy="54" rx="28" ry="7" fill="#e08a81" opacity=".55"/><ellipse cx="38" cy="34" rx="14" ry="5" fill="#ffc4bb" opacity=".7"/><g class="head"><circle cx="84" cy="40" r="17" fill="#f0a49c"/><path d="M72 28 q-2 -10 6 -12 q5 6 2 13 Z" fill="#e08a81"/><path d="M74 24 q0 -5 4 -7" stroke="#c96a62" stroke-width="1.6" fill="none"/><ellipse cx="97" cy="44" rx="8" ry="9" fill="#e88f86"/><ellipse cx="97" cy="44" rx="5" ry="6" fill="#f2a49c"/><circle cx="95" cy="44" r="1.7" fill="#8f443d"/><circle cx="99.5" cy="44" r="1.7" fill="#8f443d"/><circle cx="80" cy="36" r="2.5" fill="#2e1a16"/><circle cx="81" cy="35" r=".8" fill="#fff"/><path d="M78 50 q6 3 12 1" stroke="#b85a52" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></g><g><rect class="leg leg-a" x="28" y="56" width="7" height="17" rx="3.5" fill="#e88f86"/><rect class="leg leg-b" x="41" y="56" width="7" height="17" rx="3.5" fill="#d97a71"/><rect class="leg leg-b" x="58" y="56" width="7" height="17" rx="3.5" fill="#e88f86"/><rect class="leg leg-a" x="69" y="56" width="7" height="17" rx="3.5" fill="#d97a71"/><path d="M28 71 h7 v3.5 h-7 Z M69 71 h7 v3.5 h-7 Z" fill="#8f443d"/></g></svg>',
+sheep:'<svg viewBox="0 0 120 84"><g class="walk-body"><g fill="#f7f3e6"><circle cx="28" cy="36" r="13"/><circle cx="42" cy="28" r="14"/><circle cx="58" cy="30" r="13"/><circle cx="70" cy="38" r="11"/><circle cx="36" cy="46" r="12"/><circle cx="54" cy="48" r="12"/><circle cx="66" cy="48" r="10"/></g><g fill="#e9e2cf"><circle cx="34" cy="42" r="7"/><circle cx="52" cy="36" r="7"/><circle cx="62" cy="44" r="6"/></g><g class="head"><ellipse cx="88" cy="42" rx="10" ry="13" fill="#3e3830"/><ellipse cx="79" cy="34" rx="7" ry="4" fill="#3e3830" transform="rotate(-24 79 34)"/><ellipse cx="79" cy="34" rx="3.4" ry="1.8" fill="#8a7a68" transform="rotate(-24 79 34)"/><g fill="#f7f3e6"><circle cx="84" cy="26" r="7"/><circle cx="92" cy="25" r="7"/><circle cx="88" cy="21" r="6"/></g><circle cx="90" cy="38" r="2.4" fill="#f7f3e6"/><circle cx="90.7" cy="37.2" r=".8" fill="#fff"/><ellipse cx="92" cy="50" rx="4" ry="2.8" fill="#6b5f52"/><path d="M88 54 q4 2 8 0" stroke="#6b5f52" stroke-width="1.3" fill="none"/></g></g><g><rect class="leg leg-a" x="32" y="54" width="5.5" height="19" rx="2.7" fill="#3e3830"/><rect class="leg leg-b" x="45" y="54" width="5.5" height="19" rx="2.7" fill="#2e2a24"/><rect class="leg leg-b" x="58" y="54" width="5.5" height="19" rx="2.7" fill="#3e3830"/><rect class="leg leg-a" x="69" y="54" width="5.5" height="19" rx="2.7" fill="#2e2a24"/></g></svg>',
+chicken:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M24 38 q-16 -2 -20 -20 q11 1 16 9 q0 -11 7 -17 q4 12 1 22 q8 -8 14 -6 q-4 10 -12 14 Z" fill="#8a6f4d"/><path d="M26 36 q-10 -3 -13 -14" stroke="#6e5638" stroke-width="1.6" fill="none"/></g><ellipse cx="54" cy="46" rx="30" ry="19" fill="#fbf7ec"/><ellipse cx="54" cy="54" rx="26" ry="10" fill="#e9e0c8" opacity=".7"/><path d="M38 38 q16 -8 28 4 q-6 12 -22 10 q-10 -4 -6 -14 Z" fill="#e6dcc2"/><path d="M42 42 q10 -4 18 2 M44 48 q8 -3 14 1" stroke="#cbbd97" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="head"><circle cx="86" cy="28" r="12" fill="#fbf7ec"/><path d="M80 18 q0 -7 5 -8 q4 0 4 6 q3 -5 7 -4 q3 2 0 7 q-8 4 -16 -1 Z" fill="#c0392b"/><path d="M97 27 l12 4 l-12 4.5 Z" fill="#e8930c"/><path d="M97 31 h11" stroke="#b96f06" stroke-width="1.2"/><circle cx="88" cy="26" r="2.3" fill="#1e1a14"/><circle cx="89" cy="25" r=".8" fill="#fff"/><path d="M84 38 q2 7 7 8 q4 -2 3 -7 q-5 2 -10 -1 Z" fill="#c0392b"/></g></g><g stroke="#e8930c" stroke-width="3" stroke-linecap="round" fill="none"><path class="leg leg-a" d="M48 62 l0 11 M43 75 l10 0 M48 75 l5 3"/><path class="leg leg-b" d="M64 62 l0 11 M59 75 l10 0 M64 75 l5 3"/></g></svg>',
+horse:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M16 28 q-11 10 -7 28 q2 7 6 9 q-1 -14 3 -24 q3 -8 2 -13 Z" fill="#3e2a1c"/></g><rect x="17" y="26" width="58" height="30" rx="12" fill="#9c6b43"/><ellipse cx="46" cy="50" rx="27" ry="7" fill="#7c5230" opacity=".55"/><ellipse cx="36" cy="32" rx="16" ry="5" fill="#b98a5e" opacity=".7"/><ellipse cx="34" cy="42" rx="7" ry="9" fill="#7c5230" opacity=".35"/><g class="head"><path d="M66 30 L84 8 L100 14 L92 38 L74 44 Z" fill="#9c6b43"/><path d="M68 26 L84 6 L90 10 L76 30 Z" fill="#3e2a1c"/><path d="M74 12 q10 -8 18 -4 q-8 2 -12 8 Z" fill="#3e2a1c"/><path d="M82 6 l2 -6 l6 5 Z M92 10 l4 -5 l5 6 Z" fill="#7c5230"/><rect x="88" y="12" width="22" height="13" rx="6" transform="rotate(26 99 18)" fill="#b08154"/><ellipse cx="103" cy="25" rx="3.2" ry="2.3" fill="#4a2f1d" transform="rotate(26 103 25)"/><circle cx="90" cy="15" r="2.3" fill="#1e130b"/><circle cx="91" cy="14" r=".7" fill="#fff" opacity=".8"/></g></g><g><rect class="leg leg-a" x="26" y="52" width="6.5" height="23" rx="3" fill="#7c5230"/><rect class="leg leg-b" x="39" y="52" width="6.5" height="23" rx="3" fill="#9c6b43"/><rect class="leg leg-b" x="57" y="52" width="6.5" height="23" rx="3" fill="#7c5230"/><rect class="leg leg-a" x="68" y="52" width="6.5" height="23" rx="3" fill="#9c6b43"/><path d="M26 73 h6.5 v4 h-6.5 Z M68 73 h6.5 v4 h-6.5 Z" fill="#2e1e12"/></g></svg>',
+duck:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M22 40 q-13 -7 -12 -21 q12 3 16 13 q6 -5 11 -2 q-4 9 -15 10 Z" fill="#cbb87a"/></g><ellipse cx="56" cy="48" rx="32" ry="17" fill="#f3ecd6"/><ellipse cx="56" cy="56" rx="27" ry="8" fill="#ddd0a6" opacity=".7"/><path d="M40 40 q18 -7 30 6 q-9 10 -28 6 q-9 -5 -2 -12 Z" fill="#d9c99a"/><path d="M46 44 q10 -4 18 1" stroke="#b8a670" stroke-width="1.6" fill="none"/><g class="head"><circle cx="88" cy="28" r="13" fill="#f7f1dc"/><circle cx="88" cy="20" r="8" fill="#3a7d44" opacity=".9"/><ellipse cx="101" cy="32" rx="11" ry="5" fill="#f2a007"/><path d="M92 32 h19" stroke="#c47f06" stroke-width="1.3"/><circle cx="90" cy="27" r="2.3" fill="#16130e"/><circle cx="91" cy="26" r=".8" fill="#fff"/></g></g><g stroke="#e8930c" stroke-width="3" stroke-linecap="round" fill="none"><path class="leg leg-a" d="M48 62 l0 9 M41 73 q7 -4 14 0 q-7 3 -14 0"/><path class="leg leg-b" d="M66 62 l0 9 M59 73 q7 -4 14 0 q-7 3 -14 0"/></g></svg>',
+goat:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M18 32 q-7 4 -5 12" stroke="#b8a888" stroke-width="4" fill="none" stroke-linecap="round"/></g><rect x="19" y="27" width="58" height="29" rx="11" fill="#e3dcc9"/><ellipse cx="48" cy="50" rx="26" ry="7" fill="#c9bda0" opacity=".6"/><ellipse cx="36" cy="33" rx="13" ry="4.5" fill="#f2ecdc" opacity=".8"/><path d="M28 38 q6 6 3 12 M58 34 q5 7 2 13" stroke="#c9bda0" stroke-width="1.5" fill="none" opacity=".7"/><g class="head"><path d="M70 26 q-5 -14 3 -22 M82 26 q0 -15 9 -21" stroke="#8a7a5c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M71 24 q-3 -9 1 -16 M83 24 q1 -10 7 -15" stroke="#a8946f" stroke-width="1.4" fill="none" stroke-linecap="round"/><rect x="72" y="20" width="26" height="22" rx="8" fill="#ece5d3"/><ellipse cx="72" cy="29" rx="5" ry="7" fill="#c9bda0" transform="rotate(-18 72 29)"/><path d="M88 40 l3 10 l5 -9 Z" fill="#c9bda0"/><rect x="92" y="32" width="14" height="11" rx="5" fill="#ddd2b6"/><circle cx="96" cy="38" r="1.6" fill="#5d4c34"/><circle cx="102" cy="38" r="1.6" fill="#5d4c34"/><circle cx="82" cy="28" r="2.4" fill="#241d12"/><path d="M80 28 h5" stroke="#241d12" stroke-width="1.2"/></g></g><g><rect class="leg leg-a" x="28" y="52" width="6" height="21" rx="3" fill="#c9bda0"/><rect class="leg leg-b" x="41" y="52" width="6" height="21" rx="3" fill="#b3a487"/><rect class="leg leg-b" x="58" y="52" width="6" height="21" rx="3" fill="#c9bda0"/><rect class="leg leg-a" x="69" y="52" width="6" height="21" rx="3" fill="#b3a487"/><path d="M28 71 h6 v4 h-6 Z M69 71 h6 v4 h-6 Z" fill="#4a3d2a"/></g></svg>',
+dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17 34 q-13 -6 -10 -19 q1 -5 6 -6 q-1 9 6 15 q4 4 3 9 Z" fill="#2e2a26"/></g><rect x="18" y="28" width="58" height="29" rx="12" fill="#f2ede2"/><path d="M18 34 q18 -8 34 1 q-2 12 -14 16 q-16 2 -20 -8 Z" fill="#2e2a26"/><ellipse cx="56" cy="50" rx="18" ry="7" fill="#e2d9c6" opacity=".7"/><g class="head"><circle cx="86" cy="36" r="16" fill="#f2ede2"/><path d="M74 24 q-8 4 -6 15 q1 7 7 8 q4 -10 2 -23 Z" fill="#2e2a26"/><ellipse cx="86" cy="24" rx="12" ry="7" fill="#2e2a26"/><ellipse cx="99" cy="42" rx="8" ry="6.5" fill="#e8dfcc"/><circle cx="104" cy="40" r="2.8" fill="#171310"/><circle cx="84" cy="34" r="2.5" fill="#171310"/><circle cx="85" cy="33" r=".8" fill="#fff"/><path d="M96 48 q4 5 9 3" stroke="#d96a5a" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="76" y="48" width="16" height="6" rx="3" fill="#b23a2a"/><circle cx="84" cy="51" r="2" fill="#eec95e"/></g></g><g><rect class="leg leg-a" x="27" y="53" width="6.5" height="19" rx="3" fill="#e8e0cf"/><rect class="leg leg-b" x="40" y="53" width="6.5" height="19" rx="3" fill="#2e2a26"/><rect class="leg leg-b" x="57" y="53" width="6.5" height="19" rx="3" fill="#e8e0cf"/><rect class="leg leg-a" x="68" y="53" width="6.5" height="19" rx="3" fill="#2e2a26"/></g></svg>'
 };
 </script>
 <script>
@@ -1129,12 +1159,22 @@ dog:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M16 30 q-10 -8 -6 -
 
   function bounds(){
     var w=farmEl.clientWidth, h=farmEl.clientHeight;
-    return {minX:6,maxX:Math.max(90,w-104),minY:Math.round(h*0.33),maxY:Math.max(190,h-100)};
+    return {minX:8,maxX:Math.max(90,w-128),minY:Math.round(h*0.36),maxY:Math.max(200,h-112)};
   }
+  function inPond(x,y,w,h){ var cx=w*0.88, cy=h*0.90; return ((x-cx)*(x-cx))/13000 + ((y-cy)*(y-cy))/2200 < 1; }
   function pickTarget(c){
-    var b=bounds();
-    c.tx=b.minX+Math.random()*(b.maxX-b.minX);
-    c.ty=b.minY+Math.random()*(b.maxY-b.minY);
+    var b=bounds(); var w=farmEl.clientWidth, h=farmEl.clientHeight;
+    for(var tries=0;tries<12;tries++){
+      var nx=b.minX+Math.random()*(b.maxX-b.minX);
+      var ny=b.minY+Math.random()*(b.maxY-b.minY);
+      // keep out of the pond (bottom-right) and away from other animals so they spread over the farm
+      if(inPond(nx+56,ny+50,w,h)) continue;
+      var tooClose=false;
+      for(var i=0;i<critters.length;i++){ var o=critters[i]; if(o!==c && Math.hypot(o.tx-nx,o.ty-ny)<74) tooClose=true; }
+      if(tooClose && tries<7) continue;
+      c.tx=nx; c.ty=ny; return;
+    }
+    c.tx=b.minX+Math.random()*(b.maxX-b.minX); c.ty=b.minY+Math.random()*(b.maxY-b.minY);
   }
   var critters=[];
   FARM.forEach(function(a,i){
@@ -1145,7 +1185,7 @@ dog:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M16 30 q-10 -8 -6 -
     btn.innerHTML='<span class="bubble">'+a.say+'</span><span class="face-wrap"><span class="face">'+(SVG[a.id]||'')+'</span></span><span class="cname">'+a.name+'</span>';
     farmEl.appendChild(btn);
     var c={a:a,el:btn,x:b.minX+((i%4)/3)*(b.maxX-b.minX),y:b.minY+Math.floor(i/4)*((b.maxY-b.minY)*0.55)+Math.random()*20,
-           tx:0,ty:0,speed:17+Math.random()*18,pause:Math.random()*1.5,talkUntil:0};
+           tx:0,ty:0,speed:13+Math.random()*13,pause:Math.random()*1.5,talkUntil:0,wob:Math.random()*Math.PI*2,graze:0,scale:1};
     pickTarget(c); critters.push(c);
     btn.addEventListener('click',function(){ greet(c); });
   });
@@ -1244,7 +1284,7 @@ dog:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M16 30 q-10 -8 -6 -
     met[c.a.id]++; refreshMet();
     collectForRoundup(c);
     if(SOUNDS[c.a.id]) SOUNDS[c.a.id]();
-    c.talkUntil=performance.now()+950; c.pause=1.1;
+    c.talkUntil=performance.now()+950; c.pause=1.1; c.graze=0; c.el.classList.remove('grazing','idle');
     c.el.classList.remove('happy'); void c.el.offsetWidth;
     c.el.classList.add('talking','happy');
     setTimeout(function(){ c.el.classList.remove('talking','happy'); },950);
@@ -1260,26 +1300,58 @@ dog:'<svg viewBox="0 0 100 72"><g class="walk-body"><path d="M16 30 q-10 -8 -6 -
   }
 
   var lastT=performance.now();
+  function placeCritter(c){
+    var b=bounds(); var t01=Math.max(0,Math.min(1,(c.y-b.minY)/Math.max(1,(b.maxY-b.minY))));
+    c.scale=0.78+t01*0.38; // animals further up the farm look smaller — real depth
+    c.el.style.transform='translate('+c.x+'px,'+c.y+'px) scale('+c.scale.toFixed(3)+')';
+    c.el.style.transformOrigin='50% 88%';
+    c.el.style.zIndex=String(3+Math.round(c.y/18));
+  }
   function farmLoop(now){
     var dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
     if(wandering && !reduced){
+      var b=bounds();
       critters.forEach(function(c){
-        if(now<c.talkUntil) return;
-        if(c.pause>0){ c.pause-=dt; return; }
+        if(now<c.talkUntil){ placeCritter(c); return; }
+        // grazing: head down in the grass for a few seconds, legs still
+        if(c.graze>0){
+          c.graze-=dt;
+          if(c.graze<=0){ c.el.classList.remove('grazing','idle'); pickTarget(c); }
+          placeCritter(c); return;
+        }
+        if(c.pause>0){
+          c.pause-=dt; c.el.classList.add('idle');
+          if(c.pause<=0){
+            c.el.classList.remove('idle');
+            // most pauses end in a short graze (herbivores) or a look around, then wander on
+            if(c.a.id!=='dog' && c.a.id!=='chicken' && Math.random()<0.55){ c.graze=1.6+Math.random()*2.4; c.el.classList.add('grazing','idle'); }
+            else pickTarget(c);
+          }
+          placeCritter(c); return;
+        }
+        c.el.classList.remove('idle','grazing');
         var dx=c.tx-c.x, dy=c.ty-c.y, dist=Math.hypot(dx,dy);
-        if(dist<6){ pickTarget(c); if(Math.random()<0.35) c.pause=0.8+Math.random()*2.2; return; }
-        var step=c.speed*dt;
-        c.x+=dx/dist*step; c.y+=dy/dist*step;
+        if(dist<7){ if(Math.random()<0.6) c.pause=0.9+Math.random()*2.6; else pickTarget(c); placeCritter(c); return; }
+        // gentle separation so animals don't walk through each other
+        var sx=0, sy=0;
+        critters.forEach(function(o){ if(o===c) return; var ox=c.x-o.x, oy=c.y-o.y, od=Math.hypot(ox,oy); if(od>0.01 && od<62){ sx+=ox/od*(62-od)*0.55; sy+=oy/od*(62-od)*0.35; } });
+        c.wob+=dt*1.7;
+        var wobble=Math.sin(c.wob)*10; // slight meander, like a real animal ambling
+        var mx=dx/dist - (dy/dist)*(wobble/60), my=dy/dist + (dx/dist)*(wobble/60);
+        var ml=Math.hypot(mx,my)||1; mx/=ml; my/=ml;
+        var step=c.speed*dt*(0.82+0.28*Math.sin(c.wob*0.6));
+        c.x+=(mx*step + sx*dt); c.y+=(my*step + sy*dt);
+        c.x=Math.max(b.minX,Math.min(b.maxX,c.x)); c.y=Math.max(b.minY,Math.min(b.maxY,c.y));
+        if(inPond(c.x+56,c.y+50,farmEl.clientWidth,farmEl.clientHeight)){ c.x-=mx*step*2.2; c.y-=my*step*2.2; pickTarget(c); }
         c.el.classList.toggle('flip',dx<-2);
-        c.el.style.transform='translate('+c.x+'px,'+c.y+'px)';
-        c.el.style.zIndex=String(3+Math.round(c.y/40));
+        placeCritter(c);
       });
     } else {
-      critters.forEach(function(c){ c.el.style.transform='translate('+c.x+'px,'+c.y+'px)'; });
+      critters.forEach(placeCritter);
     }
     requestAnimationFrame(farmLoop);
   }
-  critters.forEach(function(c){ c.el.style.transform='translate('+c.x+'px,'+c.y+'px)'; });
+  critters.forEach(function(c){ placeCritter(c); });
   requestAnimationFrame(farmLoop);
   window.addEventListener('resize',function(){
     var b=bounds();
