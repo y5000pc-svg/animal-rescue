@@ -125,27 +125,26 @@
   @media(max-width:600px){.farm{height:560px}}
   .farm::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(120% 90% at 50% 38%,transparent 55%,rgba(28,42,18,.18) 100%),linear-gradient(to bottom,rgba(255,246,180,.14),transparent 28%,transparent 72%,rgba(20,35,12,.12));mix-blend-mode:multiply}
   .farm-bg{position:absolute;inset:0;width:100%;height:100%}
-  .critter{position:absolute;left:0;top:0;width:122px;min-height:104px;padding:2px;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-family:inherit;-webkit-tap-highlight-color:transparent;z-index:3;will-change:transform}
-  .critter::before{content:"";position:absolute;left:50%;bottom:18px;width:78px;height:14px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(18,32,12,.38) 0%,rgba(18,32,12,.18) 55%,transparent 72%);border-radius:50%;z-index:-1}
+  .critter{position:absolute;left:0;top:0;width:122px;min-height:92px;padding:2px;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-family:inherit;-webkit-tap-highlight-color:transparent;z-index:3;will-change:transform;--walk-dur:.38s}
+  .critter::before{content:"";position:absolute;left:50%;bottom:4px;width:78px;height:14px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(18,32,12,.38) 0%,rgba(18,32,12,.18) 55%,transparent 72%);border-radius:50%;z-index:-1}
   .critter .face-wrap{display:block;line-height:0}
   .critter .face{display:block;width:116px;height:84px}
   .critter .face svg{width:116px;height:84px;overflow:visible}
   .critter.flip .face{transform:scaleX(-1)}
-  .critter .cname{margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.03em;color:#22351f;background:rgba(251,249,243,.92);padding:2px 9px;border-radius:999px;border:1px solid rgba(34,53,31,.18);white-space:nowrap}
   .critter .bubble{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%) scale(.6);background:#fbf9f3;color:#22351f;font-family:"DM Serif Display",serif;font-size:17px;padding:5px 13px;border-radius:999px;border:1.5px solid #22351f;white-space:nowrap;opacity:0;pointer-events:none;transition:all .18s;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.2)}
   .critter .bubble:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#22351f}
   .critter.talking .bubble{opacity:1;transform:translateX(-50%) scale(1)}
-  /* Walking animation: legs swing, body bobs, tail sways, head nods */
+  /* Walking animation: proper stride — legs swing wide in opposite pairs, lift on the forward step, body rises and falls twice per stride, head bobs with each step */
   .critter svg .leg{transform-box:fill-box;transform-origin:50% 0%}
-  .critter svg .leg-a{animation:legSwing .52s ease-in-out infinite alternate}
-  .critter svg .leg-b{animation:legSwing .52s ease-in-out infinite alternate-reverse}
-  .critter svg .walk-body{animation:bodyBob .52s ease-in-out infinite alternate}
-  .critter svg .tail{transform-box:fill-box;transform-origin:20% 10%;animation:tailSway 1.15s ease-in-out infinite alternate}
-  .critter svg .head{transform-box:fill-box;transform-origin:18% 78%;animation:headNod 1.04s ease-in-out infinite alternate}
-  @keyframes legSwing{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
-  @keyframes bodyBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-  @keyframes tailSway{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
-  @keyframes headNod{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg) translateY(.6px)}}
+  .critter svg .leg-a{animation:legStride var(--walk-dur) ease-in-out infinite alternate}
+  .critter svg .leg-b{animation:legStride var(--walk-dur) ease-in-out infinite alternate-reverse}
+  .critter svg .walk-body{animation:bodyBob var(--walk-dur) ease-in-out infinite alternate}
+  .critter svg .tail{transform-box:fill-box;transform-origin:20% 10%;animation:tailSway .9s ease-in-out infinite alternate}
+  .critter svg .head{transform-box:fill-box;transform-origin:18% 78%;animation:headNod var(--walk-dur) ease-in-out infinite alternate}
+  @keyframes legStride{0%{transform:rotate(27deg) translateY(0)}55%{transform:rotate(4deg) translateY(-2.6px)}100%{transform:rotate(-27deg) translateY(0)}}
+  @keyframes bodyBob{from{transform:translateY(0) rotate(-.5deg)}to{transform:translateY(-3.2px) rotate(.6deg)}}
+  @keyframes tailSway{from{transform:rotate(-8deg)}to{transform:rotate(11deg)}}
+  @keyframes headNod{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2.4deg) translateY(1.1px)}}
   /* Paused animals stop stepping; grazing animals dip their heads to the grass */
   .critter.idle svg .leg-a,.critter.idle svg .leg-b{animation-play-state:paused}
   .critter.idle svg .walk-body{animation-duration:1.6s}
@@ -169,7 +168,7 @@
   .met .mface svg{width:62px;height:43px}
   .met .mname{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   .met .mcount{font-family:"DM Serif Display",serif;font-size:17px}
-  @media(max-width:600px){.critter{width:102px}.critter .face,.critter .face svg{width:98px;height:71px}.critter::before{width:64px;bottom:20px}}
+  @media(max-width:600px){.critter{width:102px}.critter .face,.critter .face svg{width:98px;height:71px}.critter::before{width:64px;bottom:4px}}
   .animal .face svg,.met .mface svg{overflow:visible}
   .farm-say .big svg{overflow:visible}
   /* ---- 60-Second Roundup ---- */
@@ -198,9 +197,33 @@
   .level-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);vertical-align:middle;margin-left:8px;font-family:"DM Sans",sans-serif}
   .level-badge.done{background:var(--green);color:#fff;border-color:var(--green-d)}
   .level-badge.notdone{background:var(--red);color:#fff;border-color:#8c2d1e}
-  .critter.collected .cname{background:var(--green)!important;color:#fff!important;border-color:var(--green-d)!important}
   .critter.collected .face-wrap{filter:drop-shadow(0 0 9px rgba(238,201,94,.95)) drop-shadow(0 5px 4px rgba(20,35,20,.3))}
   .critter.collected::after{content:"✓";position:absolute;top:0;right:2px;background:var(--green);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:6;line-height:1}
+  /* ---- Professional finish: crisp controls, depth, focus and motion polish ---- */
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .btn{box-shadow:0 3px 0 rgba(30,43,32,.22),0 8px 18px rgba(30,43,32,.14);transition:transform .12s ease,box-shadow .12s ease,background .12s ease,filter .12s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 rgba(30,43,32,.22),0 12px 22px rgba(30,43,32,.16)}
+  .btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(30,43,32,.22),0 4px 10px rgba(30,43,32,.14)}
+  .btn-ghost{box-shadow:0 2px 8px rgba(30,43,32,.07)}
+  .music-toggle{transition:transform .12s ease,box-shadow .12s ease}
+  .music-toggle:hover{transform:translateY(-1px)}
+  .music-toggle:active{transform:translateY(1px)}
+  .diff button{transition:background .12s ease,color .12s ease}
+  .game-shell{border:1px solid #16281a;box-shadow:0 22px 44px rgba(20,32,18,.28),0 4px 12px rgba(20,32,18,.18)}
+  .canvas-wrap{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -28px 44px rgba(20,40,14,.12)}
+  .overlay{background:linear-gradient(180deg,rgba(14,24,15,.66),rgba(14,24,15,.8));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .stat,.best,.farm-stat,.timer-box,.roundup-count{box-shadow:0 4px 14px rgba(30,43,32,.07)}
+  .stat .value,.best b,.farm-stat b{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+  .card,.roundup{box-shadow:0 10px 26px rgba(30,43,32,.08)}
+  .farm{border-color:#3d5a26;box-shadow:0 24px 48px rgba(20,32,18,.3),inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -34px 54px rgba(18,38,10,.16)}
+  .critter{transition:filter .15s ease}
+  .critter:hover .face-wrap{filter:brightness(1.05) drop-shadow(0 6px 6px rgba(20,35,20,.25))}
+  .critter:active .face-wrap{filter:brightness(1.08)}
+  .touchpad button{box-shadow:0 3px 0 rgba(30,43,32,.16);transition:transform .1s ease,background .1s ease}
+  .touchpad button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(30,43,32,.16)}
+  .roundup-fill{background:linear-gradient(90deg,var(--green),#5d8a68)}
+  .roundup-fill.low{background:linear-gradient(90deg,var(--red),#d96a4a)}
+  @media (prefers-reduced-motion: reduce){.btn,.music-toggle,.critter{transition:none}}
   /* ---- Wolf ---- */
   .wolf{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;background:rgba(251,249,243,.98);border:1.5px solid #4a3b28;border-radius:16px;padding:12px 18px 14px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);max-width:320px;width:calc(100% - 28px);line-height:1.35;color:#22301f}
   @media(prefers-color-scheme:dark){.wolf{background:#2b241a;color:#f0ead8;border-color:#a8946f}}
@@ -319,7 +342,9 @@
       <svg class="farm-bg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2d9"/><stop offset=".55" stop-color="#bcd9e8"/><stop offset="1" stop-color="#eef0d0"/></linearGradient>
-          <linearGradient id="fgrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ab86a"/><stop offset=".35" stop-color="#6da050"/><stop offset="1" stop-color="#3f6b2e"/></linearGradient>
+          <linearGradient id="fgrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8cc7e"/><stop offset=".22" stop-color="#86b95e"/><stop offset=".52" stop-color="#639a42"/><stop offset=".8" stop-color="#4a7d2f"/><stop offset="1" stop-color="#386325"/></linearGradient>
+          <pattern id="grassTex" width="46" height="30" patternUnits="userSpaceOnUse"><g stroke-linecap="round" fill="none"><path d="M6 30 q-2 -12 -5 -18 M12 30 q0 -14 3 -20 M20 30 q2 -10 6 -16 M30 30 q-1 -13 -4 -19 M38 30 q1 -11 5 -15" stroke="#2e5c1e" stroke-width="1.7" opacity=".5"/><path d="M9 30 q1 -9 4 -13 M24 30 q-2 -8 -4 -12 M34 30 q2 -9 5 -12" stroke="#b9dc8d" stroke-width="1.4" opacity=".55"/></g></pattern>
+          <pattern id="grassTex2" width="90" height="54" patternUnits="userSpaceOnUse" patternTransform="translate(23 14)"><g stroke-linecap="round" fill="none"><path d="M10 54 q-3 -16 -7 -24 M22 54 q1 -18 5 -26 M44 54 q2 -14 8 -20 M66 54 q-2 -17 -5 -25 M80 54 q2 -13 6 -18" stroke="#24511a" stroke-width="2" opacity=".38"/><path d="M16 54 q2 -11 6 -15 M54 54 q-2 -10 -5 -14" stroke="#cdeaa2" stroke-width="1.6" opacity=".5"/></g></pattern>
           <linearGradient id="fhills" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa06b"/><stop offset="1" stop-color="#5d8a52"/></linearGradient>
           <linearGradient id="fbarn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a54432"/><stop offset="1" stop-color="#7e3224"/></linearGradient>
           <linearGradient id="fpond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3d6"/><stop offset="1" stop-color="#4f8299"/></linearGradient>
@@ -335,14 +360,20 @@
         <path d="M0 142 C90 96 170 84 270 108 C360 130 430 74 540 88 C650 102 720 76 810 100 C850 111 880 118 900 112 L900 178 L0 178 Z" fill="url(#fhills)"/>
         <path d="M0 156 C120 126 240 138 360 122 C500 104 620 132 760 120 C830 114 870 124 900 128 L900 184 L0 184 Z" fill="#67975a" opacity=".85"/>
         <g fill="#4a7a42" opacity=".9"><circle cx="60" cy="132" r="13"/><circle cx="92" cy="126" r="16"/><circle cx="330" cy="118" r="14"/><circle cx="362" cy="112" r="17"/><circle cx="610" cy="110" r="15"/><circle cx="642" cy="104" r="12"/><circle cx="852" cy="118" r="14"/></g>
-        <!-- pasture -->
+        <!-- pasture: layered grass — base gradient, blade texture, light and shade -->
         <rect x="0" y="150" width="900" height="370" fill="url(#fgrass)"/>
-        <path d="M0 238 Q220 214 470 232 T900 226 L900 520 L0 520 Z" fill="#5d8f43" opacity=".5"/>
-        <path d="M0 348 Q260 326 540 348 T900 338 L900 520 L0 520 Z" fill="#4a7c36" opacity=".55"/>
-        <path d="M0 452 Q300 434 620 452 T900 446 L900 520 L0 520 Z" fill="#3a652a" opacity=".45"/>
+        <rect x="0" y="150" width="900" height="370" fill="url(#grassTex)"/>
+        <rect x="0" y="150" width="900" height="370" fill="url(#grassTex2)"/>
+        <path d="M0 238 Q220 214 470 232 T900 226 L900 520 L0 520 Z" fill="#5d8f43" opacity=".38"/>
+        <path d="M0 348 Q260 326 540 348 T900 338 L900 520 L0 520 Z" fill="#427231" opacity=".4"/>
+        <path d="M0 452 Q300 434 620 452 T900 446 L900 520 L0 520 Z" fill="#335e24" opacity=".38"/>
+        <ellipse cx="450" cy="205" rx="330" ry="34" fill="#e9f5b8" opacity=".16"/>
+        <ellipse cx="180" cy="330" rx="220" ry="42" fill="#ffffff" opacity=".06"/>
+        <ellipse cx="700" cy="420" rx="240" ry="46" fill="#173d0e" opacity=".10"/>
         <!-- mown stripes and worn patches for realism -->
-        <g fill="#ffffff" opacity=".045"><rect x="40" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="270" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="500" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="730" y="170" width="110" height="350" transform="skewX(-7)"/></g>
-        <ellipse cx="210" cy="402" rx="86" ry="18" fill="#8a9a4e" opacity=".28"/><ellipse cx="610" cy="300" rx="100" ry="20" fill="#2f5c24" opacity=".18"/><ellipse cx="430" cy="468" rx="120" ry="22" fill="#2f5c24" opacity=".16"/>
+        <g fill="#ffffff" opacity=".055"><rect x="40" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="270" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="500" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="730" y="170" width="110" height="350" transform="skewX(-7)"/></g>
+        <g fill="#1d4712" opacity=".05"><rect x="155" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="385" y="170" width="110" height="350" transform="skewX(-7)"/><rect x="615" y="170" width="110" height="350" transform="skewX(-7)"/></g>
+        <ellipse cx="210" cy="402" rx="86" ry="18" fill="#a8ad58" opacity=".22"/><ellipse cx="610" cy="300" rx="100" ry="20" fill="#2f5c24" opacity=".16"/><ellipse cx="430" cy="468" rx="120" ry="22" fill="#2f5c24" opacity=".14"/>
         <!-- winding dirt path from the barn gate through the pasture -->
         <path d="M118 168 C150 230 118 282 196 336 C262 382 246 438 322 520 L430 520 C372 430 386 376 306 322 C232 272 258 224 224 168 Z" fill="#b99a68"/>
         <path d="M132 168 C160 226 132 276 202 330 C262 376 252 434 322 512" fill="none" stroke="#cdb086" stroke-width="34" stroke-linecap="round" opacity=".85"/>
@@ -375,9 +406,18 @@
         <!-- hay bales -->
         <g><ellipse cx="556" cy="262" rx="30" ry="7" fill="#2f5222" opacity=".3"/><circle cx="556" cy="240" r="22" fill="#d9b45c"/><circle cx="556" cy="240" r="22" fill="none" stroke="#b8933d" stroke-width="2"/><circle cx="556" cy="240" r="15" fill="none" stroke="#b8933d" stroke-width="1.6"/><circle cx="556" cy="240" r="8" fill="none" stroke="#b8933d" stroke-width="1.4"/></g>
         <g><ellipse cx="84" cy="356" rx="24" ry="6" fill="#2f5222" opacity=".3"/><circle cx="84" cy="338" r="17" fill="#d9b45c"/><circle cx="84" cy="338" r="17" fill="none" stroke="#b8933d" stroke-width="1.8"/><circle cx="84" cy="338" r="10" fill="none" stroke="#b8933d" stroke-width="1.3"/></g>
-        <!-- detailed grass tufts and wildflowers -->
-        <g stroke="#2f5c24" stroke-width="2.3" stroke-linecap="round" opacity=".85">
-          <path d="M140 286 l-5 -13 M140 286 l0 -15 M140 286 l6 -12"/><path d="M452 318 l-5 -13 M452 318 l0 -15 M452 318 l6 -12"/><path d="M676 292 l-5 -13 M676 292 l0 -15 M676 292 l6 -12"/><path d="M268 418 l-5 -13 M268 418 l0 -15 M268 418 l6 -12"/><path d="M586 436 l-5 -13 M586 436 l0 -15 M586 436 l6 -12"/><path d="M66 392 l-5 -13 M66 392 l0 -15 M66 392 l6 -12"/><path d="M356 256 l-4 -11 M356 256 l0 -13 M356 256 l5 -10"/><path d="M760 356 l-4 -11 M760 356 l0 -13 M760 356 l5 -10"/><path d="M492 486 l-5 -13 M492 486 l0 -15 M492 486 l6 -12"/><path d="M168 472 l-5 -13 M168 472 l0 -15 M168 472 l6 -12"/>
+        <!-- detailed grass: dense individual tufts in three tones, bigger toward the viewer -->
+        <g stroke-linecap="round" fill="none">
+          <g stroke="#2e5c1e" stroke-width="2.2" opacity=".9"><path d="M140 286 l-6 -14 M140 286 l-1 -17 M140 286 l5 -15 M140 286 l10 -10"/><path d="M452 318 l-6 -14 M452 318 l-1 -17 M452 318 l5 -15"/><path d="M676 292 l-6 -14 M676 292 l-1 -17 M676 292 l5 -15"/><path d="M356 256 l-5 -12 M356 256 l0 -14 M356 256 l5 -12"/><path d="M760 356 l-5 -12 M760 356 l0 -14 M760 356 l5 -12"/><path d="M88 250 l-5 -12 M88 250 l0 -14 M88 250 l5 -11"/><path d="M540 238 l-5 -12 M540 238 l0 -14 M540 238 l5 -11"/><path d="M818 300 l-5 -12 M818 300 l0 -14 M818 300 l5 -11"/><path d="M310 300 l-5 -12 M310 300 l0 -14 M310 300 l5 -11"/></g>
+          <g stroke="#79b657" stroke-width="1.8" opacity=".85"><path d="M146 288 l3 -13 M446 320 l4 -12 M682 294 l3 -13 M362 258 l3 -11 M766 358 l3 -11 M94 252 l3 -11 M546 240 l3 -11 M824 302 l3 -11 M316 302 l3 -11"/><path d="M200 350 l-6 -15 M200 350 l0 -18 M200 350 l6 -14 M200 350 l11 -9"/><path d="M640 470 l-6 -15 M640 470 l0 -18 M640 470 l6 -14"/><path d="M420 380 l-6 -15 M420 380 l0 -18 M420 380 l6 -14"/></g>
+          <g stroke="#1f4712" stroke-width="2.8" opacity=".92"><path d="M268 418 l-7 -16 M268 418 l-1 -20 M268 418 l6 -17 M268 418 l12 -11"/><path d="M586 436 l-7 -16 M586 436 l-1 -20 M586 436 l6 -17"/><path d="M66 392 l-7 -16 M66 392 l-1 -20 M66 392 l6 -17"/><path d="M492 492 l-7 -16 M492 492 l-1 -20 M492 492 l6 -17"/><path d="M168 478 l-7 -16 M168 478 l-1 -20 M168 478 l6 -17"/><path d="M356 462 l-7 -16 M356 462 l-1 -20 M356 462 l6 -17"/><path d="M44 470 l-7 -16 M44 470 l-1 -20 M44 470 l6 -17"/><path d="M620 356 l-6 -15 M620 356 l0 -18 M620 356 l6 -14"/></g>
+          <g stroke="#a5d47c" stroke-width="1.7" opacity=".8"><path d="M274 420 l4 -14 M592 438 l4 -14 M72 394 l4 -14 M498 494 l4 -14 M174 480 l4 -14 M362 464 l4 -14 M50 472 l4 -14 M206 352 l4 -13 M646 472 l4 -13"/></g>
+        </g>
+        <!-- foreground grass fringe along the bottom edge — tall blades in front of everything -->
+        <g stroke-linecap="round" fill="none" opacity=".96">
+          <g stroke="#224d13" stroke-width="3.2"><path d="M6 520 q-3 -26 -9 -38 M22 520 q1 -30 7 -44 M44 520 q-2 -22 -7 -32 M70 520 q2 -28 9 -40 M98 520 q-3 -24 -8 -34 M128 520 q1 -30 8 -42 M160 520 q-2 -23 -7 -33 M196 520 q2 -27 9 -39 M232 520 q-3 -25 -8 -35 M268 520 q1 -29 8 -41 M306 520 q-2 -22 -7 -32 M344 520 q2 -28 9 -40 M382 520 q-3 -24 -8 -34 M420 520 q1 -30 8 -43 M458 520 q-2 -23 -7 -33 M494 520 q2 -27 9 -39 M532 520 q-3 -25 -8 -35 M570 520 q1 -29 8 -41 M606 520 q-2 -22 -7 -32 M636 520 q2 -26 8 -37"/></g>
+          <g stroke="#3d7322" stroke-width="2.4"><path d="M14 520 q3 -20 9 -29 M56 520 q-2 -19 -6 -27 M84 520 q3 -21 9 -30 M114 520 q-2 -18 -6 -26 M146 520 q3 -20 9 -29 M182 520 q-2 -19 -6 -27 M216 520 q3 -21 9 -30 M252 520 q-2 -18 -6 -26 M290 520 q3 -20 9 -29 M328 520 q-2 -19 -6 -27 M368 520 q3 -21 9 -30 M404 520 q-2 -18 -6 -26 M442 520 q3 -20 9 -29 M478 520 q-2 -19 -6 -27 M516 520 q3 -21 9 -30 M552 520 q-2 -18 -6 -26 M590 520 q3 -20 9 -29 M622 520 q-2 -19 -6 -27"/></g>
+          <g stroke="#6aa544" stroke-width="1.8"><path d="M30 520 q2 -14 7 -20 M104 520 q2 -14 7 -20 M176 520 q2 -14 7 -20 M246 520 q2 -14 7 -20 M322 520 q2 -14 7 -20 M396 520 q2 -14 7 -20 M470 520 q2 -14 7 -20 M544 520 q2 -14 7 -20 M612 520 q2 -14 7 -20"/></g>
         </g>
         <g><circle cx="206" cy="306" r="3" fill="#f3eef7"/><circle cx="214" cy="302" r="2.4" fill="#eec95e"/><circle cx="640" cy="402" r="3" fill="#f6c9d4"/><circle cx="648" cy="398" r="2.4" fill="#ffffff"/><circle cx="382" cy="376" r="2.8" fill="#eec95e"/><circle cx="724" cy="462" r="2.8" fill="#f3eef7"/><circle cx="108" cy="438" r="2.8" fill="#f6c9d4"/></g>
         <!-- pond with bank, reeds and sky reflection — bottom right -->
@@ -477,19 +517,19 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
       bestRescuedEl=document.getElementById('bestRescued');
 
   var ANIMALS=[
-    {id:'cow',name:'Cow',body:'#f2efe9',dark:'#3a3a3a',head:'#f2efe9',muzzle:'#e0a097',leg:'#cfc8b8',kind:'cow'},
-    {id:'pig',name:'Pig',body:'#eda39b',dark:'#c97a72',head:'#eda39b',muzzle:'#e28a81',leg:'#d77f76',kind:'pig'},
-    {id:'sheep',name:'Sheep',body:'#efe9da',dark:'#4c443c',head:'#4c443c',muzzle:'#6b5f52',leg:'#4c443c',kind:'sheep'},
-    {id:'chicken',name:'Chicken',body:'#f6f2e7',dark:'#c8b490',head:'#f6f2e7',muzzle:'#e08a1e',leg:'#e08a1e',kind:'chicken'},
-    {id:'horse',name:'Horse',body:'#96684a',dark:'#5d4030',head:'#96684a',muzzle:'#a5764f',leg:'#7c5638',kind:'horse'},
-    {id:'duck',name:'Duck',body:'#efe8d2',dark:'#ddd2ae',head:'#f2ecd8',muzzle:'#e08a1e',leg:'#e08a1e',kind:'duck'},
-    {id:'goat',name:'Goat',body:'#ddd6c6',dark:'#8a7a5c',head:'#e6dfd0',muzzle:'#d8cbb2',leg:'#b3a487',kind:'goat'},
-    {id:'dog',name:'Farm Dog',body:'#c08d54',dark:'#8a5f33',head:'#c08d54',muzzle:'#d9ab72',leg:'#96683e',kind:'dog'}
+    {id:'cow',name:'Cow',body:'#f2efe9',dark:'#3a3a3a',head:'#f2efe9',muzzle:'#e0a097',leg:'#cfc8b8',kind:'cow',sz:1.12},
+    {id:'pig',name:'Pig',body:'#eda39b',dark:'#c97a72',head:'#eda39b',muzzle:'#e28a81',leg:'#d77f76',kind:'pig',sz:0.80},
+    {id:'sheep',name:'Sheep',body:'#efe9da',dark:'#4c443c',head:'#4c443c',muzzle:'#6b5f52',leg:'#4c443c',kind:'sheep',sz:0.86},
+    {id:'chicken',name:'Chicken',body:'#f6f2e7',dark:'#c8b490',head:'#f6f2e7',muzzle:'#e08a1e',leg:'#e08a1e',kind:'chicken',sz:0.52},
+    {id:'horse',name:'Horse',body:'#96684a',dark:'#5d4030',head:'#96684a',muzzle:'#a5764f',leg:'#7c5638',kind:'horse',sz:1.28},
+    {id:'duck',name:'Duck',body:'#efe8d2',dark:'#ddd2ae',head:'#f2ecd8',muzzle:'#e08a1e',leg:'#e08a1e',kind:'duck',sz:0.58},
+    {id:'goat',name:'Goat',body:'#ddd6c6',dark:'#8a7a5c',head:'#e6dfd0',muzzle:'#d8cbb2',leg:'#b3a487',kind:'goat',sz:0.90},
+    {id:'dog',name:'Farm Dog',body:'#c08d54',dark:'#8a5f33',head:'#c08d54',muzzle:'#d9ab72',leg:'#96683e',kind:'dog',sz:0.74}
   ];
   var DIFF={
-    easy:{fall:1.45,spawn:1100,rock:0.10,label:'Easy'},
-    normal:{fall:2.0,spawn:920,rock:0.16,label:'Normal'},
-    wild:{fall:2.75,spawn:730,rock:0.23,label:'Wild'}
+    easy:{fall:1.75,spawn:1040,rock:0.10,label:'Easy'},
+    normal:{fall:2.4,spawn:860,rock:0.16,label:'Normal'},
+    wild:{fall:3.25,spawn:680,rock:0.23,label:'Wild'}
   };
   var diff='normal';
   var state='ready';
@@ -520,7 +560,7 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
   for(var i=0;i<5;i++) clouds.push({x:Math.random()*W,y:16+Math.random()*70,s:0.6+Math.random()*0.8,v:5+Math.random()*8});
   // fixed meadow detail: grass tufts and wildflowers, kept off the trail centre
   var tufts=[];
-  for(var t=0;t<46;t++){
+  for(var t=0;t<120;t++){
     var tx=Math.random()*W, ty=170+Math.random()*(H-190);
     if(Math.abs(tx-W/2) < (60+ (ty-trailTop)/(groundY-trailTop)*170) && Math.random()<0.75) tx = tx<W/2? tx-190: tx+190;
     tufts.push({x:tx,y:ty,s:0.7+Math.random()*0.7,f:Math.random()<0.22});
@@ -657,7 +697,7 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
   /* ---------- Drawing: animals walking toward the viewer ---------- */
   function rr(x,y,w,h,r){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
   function drawLegs(a,cx,baseY,s,ph){
-    var liftA=Math.max(0,Math.sin(ph))*7*s, liftB=Math.max(0,Math.sin(ph+Math.PI))*7*s;
+    var liftA=Math.max(0,Math.sin(ph))*11*s, liftB=Math.max(0,Math.sin(ph+Math.PI))*11*s;
     ctx.fillStyle=a.leg;
     // far legs
     ctx.globalAlpha=.65;
@@ -674,11 +714,11 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
   }
   function eyes(x1,x2,y,s,color){ ctx.fillStyle=color||'#26221c'; ctx.beginPath(); ctx.arc(x1,y,2.1*s,0,7); ctx.arc(x2,y,2.1*s,0,7); ctx.fill(); }
   function drawWalker(a,ph,s){
-    var bob=Math.sin(ph*2)*1.8*s;
+    var bob=Math.sin(ph*2)*2.8*s-Math.abs(Math.sin(ph))*1.4*s;
     ctx.save(); ctx.translate(0,bob);
     if(a.kind==='chicken'||a.kind==='duck'){
       // bird: two thin legs, oval body, wings, head
-      var liftA=Math.max(0,Math.sin(ph))*5*s, liftB=Math.max(0,Math.sin(ph+Math.PI))*5*s;
+      var liftA=Math.max(0,Math.sin(ph))*8.5*s, liftB=Math.max(0,Math.sin(ph+Math.PI))*8.5*s;
       ctx.strokeStyle=a.leg; ctx.lineWidth=2.4*s; ctx.lineCap='round';
       ctx.beginPath(); ctx.moveTo(-7*s,16*s); ctx.lineTo(-7*s,34*s-liftA); ctx.moveTo(7*s,16*s); ctx.lineTo(7*s,34*s-liftB); ctx.stroke();
       ctx.fillStyle=a.body; ctx.beginPath(); ctx.ellipse(0,2*s,21*s,19*s,0,0,7); ctx.fill();
@@ -845,10 +885,13 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
     ctx.beginPath(); ctx.moveTo(W/2-tw(trailTop)*0.72,trailTop); ctx.lineTo(W/2+tw(trailTop)*0.72,trailTop); ctx.lineTo(W/2+tw(H)*0.72,H+10); ctx.lineTo(W/2-tw(H)*0.72,H+10); ctx.closePath(); ctx.fill();
     ctx.fillStyle='rgba(120,90,50,.20)';
     [170,225,285,350,415].forEach(function(y){ ctx.fillRect(W/2-tw(y)*0.6,y,tw(y)*1.2,5); });
-    // grass tufts + flowers
+    // grass: dense multi-blade tufts in two tones + flowers
     tufts.forEach(function(g){
-      ctx.strokeStyle='#3c6630'; ctx.lineWidth=2.2; ctx.lineCap='round';
-      ctx.beginPath(); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x-4*g.s,g.y-10*g.s); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x,g.y-12*g.s); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x+5*g.s,g.y-9*g.s); ctx.stroke();
+      ctx.lineWidth=2.1; ctx.lineCap='round';
+      ctx.strokeStyle='#2f5c22';
+      ctx.beginPath(); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x-6*g.s,g.y-11*g.s); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x-2*g.s,g.y-14*g.s); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x+1*g.s,g.y-15*g.s); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x+6*g.s,g.y-10*g.s); ctx.stroke();
+      ctx.strokeStyle='#79b657'; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x-3*g.s,g.y-9*g.s); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x+4*g.s,g.y-12*g.s); ctx.stroke();
       if(g.f){ ctx.fillStyle='#d9d2e8'; ctx.beginPath(); ctx.arc(g.x+8*g.s,g.y-6*g.s,2.6,0,7); ctx.fill(); ctx.fillStyle='#e8c95a'; ctx.beginPath(); ctx.arc(g.x+8*g.s,g.y-6*g.s,1.1,0,7); ctx.fill(); }
     });
 
@@ -856,7 +899,7 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
     var sorted=items.slice().sort(function(p,q){return p.y-q.y;});
     sorted.forEach(function(it){
       var p=Math.max(0,Math.min(1,(it.y-trailTop)/(groundY-trailTop)));
-      var s=(0.5+0.62*p)*(it.kind==='animal'?1.05:0.95);
+      var s=(0.5+0.62*p)*(it.kind==='animal'?(1.05*(it.animal.sz||1)):0.95); // true relative size: horse biggest, chicken smallest
       // shadow
       ctx.fillStyle='rgba(30,45,20,.25)';
       ctx.beginPath(); ctx.ellipse(it.x, it.y+40*s, 24*s, 6*s, 0, 0, 7); ctx.fill();
@@ -923,10 +966,10 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
 
     for(var i=items.length-1;i>=0;i--){
       var it=items[i];
-      it.y += it.baseVy*step*1.5;
+      it.y += it.baseVy*step*1.5*(1+0.14*Math.sin(it.walk)); // stride surge as the legs swing
       var p=Math.max(0,Math.min(1,(it.y-trailTop)/(groundY-trailTop)));
       it.x += (it.laneX-it.x)*0.006*step + Math.sin(it.walk*0.5)*0.18*step;
-      it.walk += step*(0.16+it.baseVy*0.075); // legs step faster the faster it walks
+      it.walk += step*(0.30+it.baseVy*0.13); // brisk stepping, in time with the faster pace
       it.rot += 0.01*step;
       // little dust puffs at the feet while walking
       if(it.kind==='animal' && Math.random()<0.05*step){
@@ -1130,15 +1173,16 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
   };
 
   /* ================= FARM WANDERING ================= */
+  /* sz = true size relative to the others (horse tallest, then cow; chicken and duck smallest). spd = natural walking pace, px per second. */
   var FARM=[
-    {id:'cow',name:'Cow',say:'Moo!',fact:'Cows form close bonds and have a favourite scratching spot behind the ears.'},
-    {id:'pig',name:'Pig',say:'Oink!',fact:'Pigs are fastidiously clean, and roll in mud only to stay cool.'},
-    {id:'sheep',name:'Sheep',say:'Baa!',fact:'A sheep can remember faces — of sheep and people — for years.'},
-    {id:'chicken',name:'Chicken',say:'Cluck cluck!',fact:'Hens communicate with their chicks while they are still in the egg.'},
-    {id:'horse',name:'Horse',say:'Neigh!',fact:'Horses can sleep both lying down and standing up.'},
-    {id:'duck',name:'Duck',say:'Quack!',fact:'A duck\u2019s feathers are waterproof — water rolls right off.'},
-    {id:'goat',name:'Goat',say:'Maa!',fact:'Goats are exceptional climbers and love exploring high places.'},
-    {id:'dog',name:'Farm Dog',say:'Woof!',fact:'The farm dog helps round everyone up at the end of the day.'}
+    {id:'cow',name:'Cow',say:'Moo!',sz:1.12,spd:44,fact:'Cows form close bonds and have a favourite scratching spot behind the ears.'},
+    {id:'pig',name:'Pig',say:'Oink!',sz:0.78,spd:40,fact:'Pigs are fastidiously clean, and roll in mud only to stay cool.'},
+    {id:'sheep',name:'Sheep',say:'Baa!',sz:0.84,spd:42,fact:'A sheep can remember faces — of sheep and people — for years.'},
+    {id:'chicken',name:'Chicken',say:'Cluck cluck!',sz:0.46,spd:46,fact:'Hens communicate with their chicks while they are still in the egg.'},
+    {id:'horse',name:'Horse',say:'Neigh!',sz:1.30,spd:60,fact:'Horses can sleep both lying down and standing up.'},
+    {id:'duck',name:'Duck',say:'Quack!',sz:0.52,spd:38,fact:'A duck\u2019s feathers are waterproof — water rolls right off.'},
+    {id:'goat',name:'Goat',say:'Maa!',sz:0.88,spd:50,fact:'Goats are exceptional climbers and love exploring high places.'},
+    {id:'dog',name:'Farm Dog',say:'Woof!',sz:0.70,spd:56,fact:'The farm dog helps round everyone up at the end of the day.'}
   ];
   var farmEl=document.getElementById('farm');
   if(!farmEl) return;
@@ -1159,7 +1203,7 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
 
   function bounds(){
     var w=farmEl.clientWidth, h=farmEl.clientHeight;
-    return {minX:8,maxX:Math.max(90,w-128),minY:Math.round(h*0.36),maxY:Math.max(200,h-112)};
+    return {minX:8,maxX:Math.max(90,w-172),minY:Math.round(h*0.36),maxY:Math.max(200,h-138)};
   }
   function inPond(x,y,w,h){ var cx=w*0.88, cy=h*0.90; return ((x-cx)*(x-cx))/13000 + ((y-cy)*(y-cy))/2200 < 1; }
   function pickTarget(c){
@@ -1182,10 +1226,11 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
     var btn=document.createElement('button');
     btn.type='button'; btn.className='critter';
     btn.setAttribute('aria-label',a.name+' — tap to hear it say '+a.say);
-    btn.innerHTML='<span class="bubble">'+a.say+'</span><span class="face-wrap"><span class="face">'+(SVG[a.id]||'')+'</span></span><span class="cname">'+a.name+'</span>';
+    btn.innerHTML='<span class="bubble">'+a.say+'</span><span class="face-wrap"><span class="face">'+(SVG[a.id]||'')+'</span></span>';
     farmEl.appendChild(btn);
     var c={a:a,el:btn,x:b.minX+((i%4)/3)*(b.maxX-b.minX),y:b.minY+Math.floor(i/4)*((b.maxY-b.minY)*0.55)+Math.random()*20,
-           tx:0,ty:0,speed:13+Math.random()*13,pause:Math.random()*1.5,talkUntil:0,wob:Math.random()*Math.PI*2,graze:0,scale:1};
+           tx:0,ty:0,speed:(a.spd||44)*(0.88+Math.random()*0.24),sz:a.sz||1,pause:Math.random()*1.5,talkUntil:0,wob:Math.random()*Math.PI*2,stride:Math.random()*Math.PI*2,moving:false,graze:0,scale:1};
+    btn.style.setProperty('--walk-dur', Math.max(0.26, Math.min(0.46, 19/(c.speed*(0.7+c.sz*0.45)))).toFixed(2)+'s');
     pickTarget(c); critters.push(c);
     btn.addEventListener('click',function(){ greet(c); });
   });
@@ -1302,8 +1347,10 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
   var lastT=performance.now();
   function placeCritter(c){
     var b=bounds(); var t01=Math.max(0,Math.min(1,(c.y-b.minY)/Math.max(1,(b.maxY-b.minY))));
-    c.scale=0.78+t01*0.38; // animals further up the farm look smaller — real depth
-    c.el.style.transform='translate('+c.x+'px,'+c.y+'px) scale('+c.scale.toFixed(3)+')';
+    c.scale=(0.78+t01*0.38)*(c.sz||1); // depth scaling × the animal's true size relative to the others
+    var bobY=0, tilt=0;
+    if(c.moving){ bobY=-Math.abs(Math.sin(c.stride))*3.2; tilt=Math.sin(c.stride*0.5)*1.1; } // body lifts with each stride as it walks
+    c.el.style.transform='translate('+c.x+'px,'+(c.y+bobY)+'px) scale('+c.scale.toFixed(3)+') rotate('+tilt.toFixed(2)+'deg)';
     c.el.style.transformOrigin='50% 88%';
     c.el.style.zIndex=String(3+Math.round(c.y/18));
   }
@@ -1312,15 +1359,15 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
     if(wandering && !reduced){
       var b=bounds();
       critters.forEach(function(c){
-        if(now<c.talkUntil){ placeCritter(c); return; }
+        if(now<c.talkUntil){ c.moving=false; placeCritter(c); return; }
         // grazing: head down in the grass for a few seconds, legs still
         if(c.graze>0){
-          c.graze-=dt;
+          c.moving=false; c.graze-=dt;
           if(c.graze<=0){ c.el.classList.remove('grazing','idle'); pickTarget(c); }
           placeCritter(c); return;
         }
         if(c.pause>0){
-          c.pause-=dt; c.el.classList.add('idle');
+          c.moving=false; c.pause-=dt; c.el.classList.add('idle');
           if(c.pause<=0){
             c.el.classList.remove('idle');
             // most pauses end in a short graze (herbivores) or a look around, then wander on
@@ -1331,15 +1378,17 @@ dog:'<svg viewBox="0 0 120 84"><g class="walk-body"><g class="tail"><path d="M17
         }
         c.el.classList.remove('idle','grazing');
         var dx=c.tx-c.x, dy=c.ty-c.y, dist=Math.hypot(dx,dy);
-        if(dist<7){ if(Math.random()<0.6) c.pause=0.9+Math.random()*2.6; else pickTarget(c); placeCritter(c); return; }
-        // gentle separation so animals don't walk through each other
-        var sx=0, sy=0;
-        critters.forEach(function(o){ if(o===c) return; var ox=c.x-o.x, oy=c.y-o.y, od=Math.hypot(ox,oy); if(od>0.01 && od<62){ sx+=ox/od*(62-od)*0.55; sy+=oy/od*(62-od)*0.35; } });
+        if(dist<7){ c.moving=false; if(Math.random()<0.6) c.pause=0.9+Math.random()*2.6; else pickTarget(c); placeCritter(c); return; }
+        c.moving=true;
+        // gentle separation, sized to each animal so big animals keep more room
+        var sx=0, sy=0, sepR=44+34*(c.sz||1);
+        critters.forEach(function(o){ if(o===c) return; var ox=c.x-o.x, oy=c.y-o.y, od=Math.hypot(ox,oy); if(od>0.01 && od<sepR){ sx+=ox/od*(sepR-od)*0.55; sy+=oy/od*(sepR-od)*0.35; } });
         c.wob+=dt*1.7;
+        c.stride+=dt*c.speed*0.30*(1.15-(c.sz||1)*0.22); // legs step in time with the pace — smaller animals patter, bigger ones stride
         var wobble=Math.sin(c.wob)*10; // slight meander, like a real animal ambling
         var mx=dx/dist - (dy/dist)*(wobble/60), my=dy/dist + (dx/dist)*(wobble/60);
         var ml=Math.hypot(mx,my)||1; mx/=ml; my/=ml;
-        var step=c.speed*dt*(0.82+0.28*Math.sin(c.wob*0.6));
+        var step=c.speed*dt*(0.9+0.18*Math.sin(c.stride)); // stride surge: pushes forward as the legs swing, like real walking
         c.x+=(mx*step + sx*dt); c.y+=(my*step + sy*dt);
         c.x=Math.max(b.minX,Math.min(b.maxX,c.x)); c.y=Math.max(b.minY,Math.min(b.maxY,c.y));
         if(inPond(c.x+56,c.y+50,farmEl.clientWidth,farmEl.clientHeight)){ c.x-=mx*step*2.2; c.y-=my*step*2.2; pickTarget(c); }
